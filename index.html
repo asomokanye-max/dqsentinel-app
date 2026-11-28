@@ -166,7 +166,7 @@ footer{text-align:center;font-size:.75rem;color:var(--mut);padding:10px 16px 24p
   <!-- admin -->
   <section id="s-admin" class="hidden">
     <div class="card"><h2>Users and roles</h2>
-      <p class="hint">Officer: sees and works on one LGA. State: sees both LGAs (HMIS focal person). Admin: everything, including this page. Facility: records officer who uses Snap Check (snapcheck-osun.netlify.app) for one facility (set LGA and facility). Doctor: checks death certificates in the MCCD Checker (mccd-app.netlify.app) (set the hospital, e.g. Wesley Guild Hospital). Coder: HIM staff who review and code certificates for one hospital (set the hospital). Notifier: facility records staff for the Vital Events Notifier (vital-events-osun.netlify.app; set LGA and facility). Informant: community informant (set LGA and community/ward in the facility box). Registrar: NPC registrar for one LGA (set LGA). Pending: no access.</p>
+      <p class="hint">Officer: sees and works on one LGA. State: sees both LGAs (HMIS focal person). Admin: everything, including this page. Facility: records officer who uses Snap Check (snapcheck-app.pages.dev) for one facility (set LGA and facility). Doctor: checks death certificates in the MCCD Checker (mccd-app.pages.dev) (set the hospital, e.g. Wesley Guild Hospital). Coder: HIM staff who review and code certificates for one hospital (set the hospital). Notifier: facility records staff for the Vital Events Notifier (vital-events-app.pages.dev; set LGA and facility). Informant: community informant (set LGA and community/ward in the facility box). Registrar: NPC registrar for one LGA (set LGA). Pending: no access.</p>
       <div id="users">…</div></div>
     <div class="card"><h2>Remove all data for one LGA</h2>
       <p class="hint">Use this to delete the synthetic test data before real DHIS2 data is uploaded. It removes facilities, values, runs, flags and time records for the LGA selected above. It cannot be undone.</p>
@@ -175,7 +175,7 @@ footer{text-align:center;font-size:.75rem;color:var(--mut);padding:10px 16px 24p
   </section>
 </div>
 </main>
-<footer>DQ-Sentinel Osun pilot v0.7 · Institute of Public Health, Obafemi Awolowo University, Ile-Ife · Aggregate facility counts only; no patient data · The tool never changes data in DHIS2</footer>
+<footer>DQ-Sentinel Osun pilot v0.8 · Institute of Public Health, Obafemi Awolowo University, Ile-Ife · Aggregate facility counts only; no patient data · The tool never changes data in DHIS2</footer>
 
 <script>
 const SUPABASE_URL="https://xzwjhbepttecghwvoogz.supabase.co";
@@ -222,9 +222,9 @@ async function start(){
   ME=p||{role:"pending",email:session.user.email};
   $("who").innerHTML=esc(ME.full_name||ME.email)+" · "+esc(ME.role)+(ME.lga?" · "+esc(ME.lga):"")+' · <a href="#" id="lo">Log out</a>';
   $("lo").onclick=e=>{e.preventDefault();logout();};
-  if(ME&&["doctor","coder"].includes(ME.role)){location.href="https://mccd-app.netlify.app";return;}
-  if(ME&&ME.role==="facility"){location.href="https://snapcheck-osun.netlify.app";return;}
-  if(ME&&["notifier","informant","registrar"].includes(ME.role)){location.href="https://vital-events-osun.netlify.app";return;}
+  if(ME&&["doctor","coder"].includes(ME.role)){location.href="https://mccd-app.pages.dev";return;}
+  if(ME&&ME.role==="facility"){location.href="https://snapcheck-app.pages.dev";return;}
+  if(ME&&["notifier","informant","registrar"].includes(ME.role)){location.href="https://vital-events-app.pages.dev";return;}
   if(!ME||ME.role==="pending"){$("vPending").classList.remove("hidden");return;}
   $("vApp").classList.remove("hidden");
   if(ME.role==="admin")$("tabAdmin").classList.remove("hidden");
